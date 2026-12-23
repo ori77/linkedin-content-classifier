@@ -170,7 +170,7 @@ def show_neighbours(ids, phrases_by_id, vectors, how_many=3, seed=42):
 # ----------------------------------------------------------------------------
 # 4. MAIN
 # ----------------------------------------------------------------------------
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("keyphrases_path")
     parser.add_argument("--out-prefix", default="embeddings")
@@ -182,7 +182,7 @@ def main():
                         help="ignore words like interview/roadmap/free/course when embedding")
     parser.add_argument("--drop-words", default="",
                         help="extra words to ignore, comma separated (e.g. tips,basics)")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     dropped = list(FORMAT_WORDS) if args.drop_format_words else []
     dropped += [w for w in args.drop_words.split(",") if w.strip()]

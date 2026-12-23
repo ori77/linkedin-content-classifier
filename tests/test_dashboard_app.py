@@ -81,7 +81,7 @@ def test_a_missing_database_shows_how_to_build_it(tmp_path, monkeypatch):
     monkeypatch.setattr(sys, "argv", ["dashboard_app.py"])
     at = AppTest.from_file(APP, default_timeout=60).run()
     assert not at.exception
-    assert "No database at" in at.error[0].value and "store.py" in at.error[0].value
+    assert "No database at" in at.error[0].value and "lisc load" in at.error[0].value
     assert len(at.tabs) == 0
 
 

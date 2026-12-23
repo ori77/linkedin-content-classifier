@@ -186,7 +186,7 @@ def fmt_minutes(seconds):
     return f"{int(seconds // 60)} min" if seconds >= 60 else f"{int(seconds)} s"
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("csv_path")
     parser.add_argument("--out", default=DEFAULT_OUT)
@@ -194,7 +194,7 @@ def main():
                         help="process at most N NEW posts this run (for trying it out)")
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--url", default=OLLAMA_URL)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     posts = load_posts(args.csv_path)
     done = load_done_ids(args.out)

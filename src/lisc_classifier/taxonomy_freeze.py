@@ -155,7 +155,7 @@ def write_assignments(path, ids, labels, taxonomy):
             writer.writerow([post_id, int(label), topic_id, sub_id])
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("edited_yaml")
     parser.add_argument("clusters_csv")
@@ -164,7 +164,7 @@ def main():
     parser.add_argument("--version", default="v1")
     parser.add_argument("--force", action="store_true",
                         help="overwrite an existing frozen taxonomy (it is meant to stay fixed)")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     out_yaml = os.path.join(args.out_dir, f"taxonomy.{args.version}.yaml")
     out_csv = os.path.join(args.out_dir, f"taxonomy_assignments.{args.version}.csv")

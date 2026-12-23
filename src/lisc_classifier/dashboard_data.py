@@ -80,9 +80,8 @@ def connect(path: Path | str) -> sqlite3.Connection:
     path = Path(path)
     if not path.is_file():
         raise DashboardError(
-            f"No database at {path}. Build it first with: python src/lisc_classifier/store.py "
-            f"--jsonl <results file> --csv input-data/posts_with_save_dates.csv "
-            f"--taxonomy pipeline/taxonomy/taxonomy.v1.yaml --db {path}")
+            f"No database at {path}. Build it first with: lisc load "
+            f"--jsonl <results file> --csv <posts csv> --taxonomy <taxonomy.v1.yaml> --db {path}")
     try:
         con = sqlite3.connect(path)
         con.row_factory = sqlite3.Row

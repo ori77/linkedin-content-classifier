@@ -105,13 +105,13 @@ def ask_ollama(model, messages, url=OLLAMA_URL):
 # ----------------------------------------------------------------------------
 # 5. MAIN: put the pieces together and print everything we learn
 # ----------------------------------------------------------------------------
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("csv_path")
     parser.add_argument("--row", type=int, default=0, help="which post to use (0 = first)")
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--url", default=OLLAMA_URL)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     post = load_post(args.csv_path, args.row)
     words = int(float(post.get("word_count") or 0))   # the CSV may store 141 as "141.0"

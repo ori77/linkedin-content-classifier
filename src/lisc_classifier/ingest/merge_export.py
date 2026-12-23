@@ -79,7 +79,14 @@ def main(export_csv: str, parsed_csv: str, out_csv: str) -> None:
     print(f"wrote {len(m)} rows -> {out_csv}")
 
 
+def cli_main(argv=None):
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if len(argv) != 3:
+        print(__doc__)
+        return 2
+    main(*argv)
+    return 0
+
+
 if __name__ == "__main__":
-    if len(sys.argv) != 4:
-        sys.exit(__doc__)
-    main(*sys.argv[1:])
+    sys.exit(cli_main())

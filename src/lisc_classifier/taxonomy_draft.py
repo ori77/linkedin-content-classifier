@@ -636,7 +636,7 @@ def write_review(path, taxonomy, named, cards, noise_examples, warnings_, reason
 # ----------------------------------------------------------------------------
 # 6. MAIN
 # ----------------------------------------------------------------------------
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("clusters_csv")
     parser.add_argument("--emb-prefix", default="embeddings")
@@ -656,7 +656,7 @@ def main():
                         help="cap on the length of the topic-list answer")
     parser.add_argument("--only", default="",
                         help="comma-separated cluster ids: only name these, then stop (a trial)")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.max_tokens is None:
         args.max_tokens = 6000 if args.think else 600
     if args.max_tokens_grouping is None:

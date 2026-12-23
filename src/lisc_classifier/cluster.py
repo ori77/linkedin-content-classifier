@@ -292,7 +292,7 @@ def sweep(reduced, min_samples):
 # ----------------------------------------------------------------------------
 # 6. MAIN
 # ----------------------------------------------------------------------------
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("keyphrases_path")
     parser.add_argument("--emb-prefix", default="embeddings")
@@ -310,7 +310,7 @@ def main():
                         help="strictness of the junk guard (lower = more lenient)")
     parser.add_argument("--sweep", action="store_true",
                         help="only compare several settings in a table; write no files")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     vectors, ids, phrases_by_id, seen_by_id = load_inputs(args.emb_prefix, args.keyphrases_path)
     print(f"Loaded {len(ids)} posts, {vectors.shape[1]} numbers each")

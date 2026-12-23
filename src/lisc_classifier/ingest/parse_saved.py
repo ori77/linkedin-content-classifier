@@ -187,7 +187,14 @@ def main(out_csv: str, inputs: list[str]) -> None:
     print(f"wrote {len(rows)} unique posts -> {out_csv}")
 
 
+def cli_main(argv=None):
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if len(argv) < 2:
+        print(__doc__)
+        return 2
+    main(argv[0], argv[1:])
+    return 0
+
+
 if __name__ == "__main__":
-    if len(sys.argv) < 3:
-        sys.exit(__doc__)
-    main(sys.argv[1], sys.argv[2:])
+    sys.exit(cli_main())
