@@ -56,7 +56,7 @@ def test_resolve_db_path_then_the_environment_then_the_default():
 
 
 def test_a_missing_database_says_how_to_build_it(tmp_path):
-    with pytest.raises(D.DashboardError, match=r"No database at .*store\.py"):
+    with pytest.raises(D.DashboardError, match=r"No database at .*lisc load"):
         D.connect(tmp_path / "nope.sqlite")
 
 
