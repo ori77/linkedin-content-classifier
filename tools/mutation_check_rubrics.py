@@ -1,4 +1,4 @@
-"""Mutation check for pipeline/rubrics.py (Step 8, extended in Step 9).
+"""Mutation check for src/lisc_classifier/rubrics.py (Step 8, extended in Step 9).
 
 In simple terms: we deliberately break the validator, one small change at a time, in a
 throwaway copy of the project. After each break we run the tests. A good test suite FAILS
@@ -60,4 +60,4 @@ MUTATIONS = [
 ]
 
 if __name__ == "__main__":
-    sys.exit(run_mutations("pipeline/rubrics.py", "tests/test_rubrics.py", MUTATIONS))
+    sys.exit(run_mutations("src/lisc_classifier/rubrics.py", "tests/test_rubrics.py", MUTATIONS))

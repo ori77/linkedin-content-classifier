@@ -1,4 +1,4 @@
-"""Tests for pipeline/dashboard_data.py (Step 16): everything the dashboard decides, without a browser.
+"""Tests for src/lisc_classifier/dashboard_data.py (Step 16): everything the dashboard decides, without a browser.
 
 Uses the made-up database of tests/dash_fixture.py (built with the real loader).
 """
@@ -10,11 +10,9 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "pipeline"))
-sys.path.insert(0, str(ROOT / "tests"))
 
 import dash_fixture as F  # noqa: E402
-import dashboard_data as D  # noqa: E402
+from lisc_classifier import dashboard_data as D
 
 
 @pytest.fixture
@@ -58,7 +56,7 @@ def test_resolve_db_path_then_the_environment_then_the_default():
 
 
 def test_a_missing_database_says_how_to_build_it(tmp_path):
-    with pytest.raises(D.DashboardError, match=r"No database at .*step15_load_sqlite\.py"):
+    with pytest.raises(D.DashboardError, match=r"No database at .*store\.py"):
         D.connect(tmp_path / "nope.sqlite")
 
 
@@ -68,7 +66,7 @@ def test_a_file_that_is_not_ours_is_refused(tmp_path):
     c.execute("CREATE TABLE x(y)")
     c.commit()
     c.close()
-    with pytest.raises(D.DashboardError, match="was not made by step15_load_sqlite.py"):
+    with pytest.raises(D.DashboardError, match="was not made by store.py"):
         D.connect(other)
 
 
@@ -193,7 +191,7 @@ def test_the_fix_survives_a_reload_of_the_database(db, tmp_path):
     c = D.connect(db)
     D.save_fix(c, "3", {"difficulty": "advanced"})
     c.close()
-    import step15_load_sqlite as L
+    from lisc_classifier import store as L
     L.load(db, tmp_path / "run1.jsonl", tmp_path / "posts.csv", tmp_path / "tax.yaml", tmp_path / "rule.yaml")
     c = D.connect(db)
     try:
@@ -611,7 +609,7 @@ def test_option_names_are_sorted_ignoring_capital_letters(rows):
 
 
 def test_a_review_goes_to_the_newest_classification(db, tmp_path, con):
-    import step15_load_sqlite as L
+    from lisc_classifier import store as L
     newer = F.make_record(3, difficulty="advanced", cache_key="newer-3" + "0" * 40, created_at="2026-11-20T03:00:00+00:00")
     (tmp_path / "run2.jsonl").write_text(json.dumps(newer) + "\n", encoding="utf-8")
     L.load(db, tmp_path / "run2.jsonl", tmp_path / "posts.csv", tmp_path / "tax.yaml", tmp_path / "rule.yaml")

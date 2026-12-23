@@ -1,4 +1,4 @@
-"""Tests for pipeline/classifier.py (Step 9, part 2). A scripted fake model replaces Ollama."""
+"""Tests for src/lisc_classifier/classifier.py (Step 9, part 2). A scripted fake model replaces Ollama."""
 import copy
 import json
 import sys
@@ -8,16 +8,15 @@ import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "pipeline"))
 
-import classifier as C  # noqa: E402
-import classify_inputs as I  # noqa: E402
-import review_rule as RV  # noqa: E402
-import rubrics as R  # noqa: E402
-from ollama_json import LLMError, LLMTimeout, OllamaUnavailable  # noqa: E402
+from lisc_classifier import classifier as C
+from lisc_classifier import classify_inputs as I
+from lisc_classifier import review_rule as RV
+from lisc_classifier import rubrics as R
+from lisc_classifier.ollama_json import LLMError, LLMTimeout, OllamaUnavailable  # noqa: E402
 
-RUB = R.load_rubrics(ROOT / "rubrics" / "rubrics.v1.yaml")        # most tests: the numbers are the v1 ones
-RUB2 = R.load_rubrics(ROOT / "rubrics" / "rubrics.v2.yaml")       # Step 10: the default rubrics
+RUB = R.load_rubrics(ROOT / "src" / "lisc_classifier" / "data" / "rubrics" / "rubrics.v1.yaml")        # most tests: the numbers are the v1 ones
+RUB2 = R.load_rubrics(ROOT / "src" / "lisc_classifier" / "data" / "rubrics" / "rubrics.v2.yaml")       # Step 10: the default rubrics
 
 TAXONOMY = {
     "version": "v1",

@@ -1,4 +1,4 @@
-"""Mutation check for pipeline/scoring.py (Step 9).
+"""Mutation check for src/lisc_classifier/scoring.py (Step 9).
 
 In simple terms: break the arithmetic one line at a time and make sure the tests notice.
 Run:  python tools/mutation_check_scoring.py        (exit 0 = all killed, 1 = some survived)
@@ -61,4 +61,4 @@ MUTATIONS = [
 ]
 
 if __name__ == "__main__":
-    sys.exit(run_mutations("pipeline/scoring.py", "tests/test_scoring.py", MUTATIONS))
+    sys.exit(run_mutations("src/lisc_classifier/scoring.py", "tests/test_scoring.py", MUTATIONS))

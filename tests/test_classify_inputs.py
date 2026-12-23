@@ -1,4 +1,4 @@
-"""Tests for pipeline/classify_inputs.py (Step 9): taxonomy, assignments and posts loaders."""
+"""Tests for src/lisc_classifier/classify_inputs.py (Step 9): taxonomy, assignments and posts loaders."""
 import copy
 import sys
 from pathlib import Path
@@ -6,8 +6,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
-import classify_inputs as I  # noqa: E402
+from lisc_classifier import classify_inputs as I
 
 TAXONOMY = {
     "version": "v1",

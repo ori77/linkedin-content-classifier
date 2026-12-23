@@ -4,6 +4,7 @@ In simple terms: for each planned "break", copy the project to a temporary folde
 break to one source file, run the tests, and report whether the tests noticed (killed) or not
 (SURVIVED). Each break must match the source exactly once, otherwise it is reported UNUSABLE.
 """
+import os
 import shutil
 import subprocess
 import sys
@@ -14,8 +15,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def suite_passes(workdir: Path, test_file: str) -> bool:
+    # PYTHONPATH makes the test process AND any script it starts use the mutated copy in workdir/src
+    env = {**os.environ, "PYTHONPATH": str(workdir / "src")}
     r = subprocess.run([sys.executable, "-m", "pytest", test_file, "-x", "-q", "-p", "no:cacheprovider"],
-                       cwd=workdir, capture_output=True, text=True)
+                       cwd=workdir, capture_output=True, text=True, env=env)
     return r.returncode == 0
 
 

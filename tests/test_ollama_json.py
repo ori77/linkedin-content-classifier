@@ -4,7 +4,7 @@ import json
 import pytest
 import requests
 
-import ollama_json as oj
+from lisc_classifier import ollama_json as oj
 
 SCHEMA = {"type": "object", "properties": {"a": {"type": "integer"}}, "required": ["a"]}
 

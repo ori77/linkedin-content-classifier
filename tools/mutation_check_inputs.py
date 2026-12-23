@@ -1,4 +1,4 @@
-"""Mutation check for pipeline/classify_inputs.py (Step 9).
+"""Mutation check for src/lisc_classifier/classify_inputs.py (Step 9).
 Run:  python tools/mutation_check_inputs.py        (exit 0 = all killed)
 """
 import sys
@@ -35,4 +35,4 @@ MUTATIONS = [
 ]
 
 if __name__ == "__main__":
-    sys.exit(run_mutations("pipeline/classify_inputs.py", "tests/test_classify_inputs.py", MUTATIONS))
+    sys.exit(run_mutations("src/lisc_classifier/classify_inputs.py", "tests/test_classify_inputs.py", MUTATIONS))

@@ -2,9 +2,9 @@
 Run:  python tools/mutation_check_step17.py        (exit 0 = all killed in all three parts)
 
 Targets:
-  pipeline/step17_export.py     the export logic              tests/test_step17_export.py
-  pipeline/dashboard_data.py    the three new review fields   tests/test_step17_export.py
-  pipeline/step16_dashboard.py  the download buttons          tests/test_step16_dashboard.py
+  src/lisc_classifier/export.py     the export logic              tests/test_export.py
+  src/lisc_classifier/dashboard_data.py    the three new review fields   tests/test_export.py
+  src/lisc_classifier/dashboard_app.py  the download buttons          tests/test_dashboard_app.py
 
 Every value in the two record builders (`library_records`, `correction_records`) is broken one by one
 (replaced by None), so a column that no test looks at shows up as a survivor. The patterns for those
@@ -20,9 +20,9 @@ from pathlib import Path
 
 from mutation_runner import ROOT, run_mutations
 
-EXPORT = "pipeline/step17_export.py"
-DATA = "pipeline/dashboard_data.py"
-SCREEN = "pipeline/step16_dashboard.py"
+EXPORT = "src/lisc_classifier/export.py"
+DATA = "src/lisc_classifier/dashboard_data.py"
+SCREEN = "src/lisc_classifier/dashboard_app.py"
 
 
 def field_mutations(source: str) -> list[tuple[str, str, str]]:
@@ -185,7 +185,7 @@ SCREEN_MUTATIONS = [
 
 if __name__ == "__main__":
     export_source = (ROOT / EXPORT).read_text(encoding="utf-8")
-    code = run_mutations(EXPORT, "tests/test_step17_export.py", field_mutations(export_source) + EXPORT_MUTATIONS)
-    code |= run_mutations(DATA, "tests/test_step17_export.py", DATA_MUTATIONS)
-    code |= run_mutations(SCREEN, "tests/test_step16_dashboard.py", SCREEN_MUTATIONS)
+    code = run_mutations(EXPORT, "tests/test_export.py", field_mutations(export_source) + EXPORT_MUTATIONS)
+    code |= run_mutations(DATA, "tests/test_export.py", DATA_MUTATIONS)
+    code |= run_mutations(SCREEN, "tests/test_dashboard_app.py", SCREEN_MUTATIONS)
     sys.exit(code)

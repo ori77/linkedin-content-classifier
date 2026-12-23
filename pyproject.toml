@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linkedin-saved-classifier"
+version = "1.0.0.dev0"
+description = "Classify your saved LinkedIn posts with local LLMs (Ollama): topic, subtopic, difficulty, time, type, AI-engineer alignment, summary."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["requests", "pyyaml", "pandas"]
+
+[project.optional-dependencies]
+dashboard = ["streamlit>=1.35"]
+ingest = ["beautifulsoup4", "lxml"]
+discover = ["numpy", "scikit-learn", "umap-learn"]
+gold = ["openpyxl"]
+dev = ["pytest", "openpyxl"]
+
+[project.scripts]
+lisc = "lisc_classifier.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+lisc_classifier = ["data/**/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

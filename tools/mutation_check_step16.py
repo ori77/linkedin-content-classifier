@@ -2,8 +2,8 @@
 Run:  python tools/mutation_check_step16.py        (exit 0 = all killed in both files)
 
 Targets:
-  pipeline/dashboard_data.py    the decisions behind the screens    tests/test_dashboard_data.py
-  pipeline/step16_dashboard.py  the screens                         tests/test_step16_dashboard.py
+  src/lisc_classifier/dashboard_data.py    the decisions behind the screens    tests/test_dashboard_data.py
+  src/lisc_classifier/dashboard_app.py  the screens                         tests/test_dashboard_app.py
 (the screen tests need `pip install streamlit`; they take about 15 seconds per mutation).
 
 Not listed on purpose (no test could ever tell the difference):
@@ -17,8 +17,8 @@ import sys
 
 from mutation_runner import run_mutations
 
-DATA = "pipeline/dashboard_data.py"
-SCREEN = "pipeline/step16_dashboard.py"
+DATA = "src/lisc_classifier/dashboard_data.py"
+SCREEN = "src/lisc_classifier/dashboard_app.py"
 
 DATA_MUTATIONS = [
     # --- opening the database
@@ -250,5 +250,5 @@ SCREEN_MUTATIONS = [
 
 if __name__ == "__main__":
     code = run_mutations(DATA, "tests/test_dashboard_data.py", DATA_MUTATIONS)
-    code |= run_mutations(SCREEN, "tests/test_step16_dashboard.py", SCREEN_MUTATIONS)
+    code |= run_mutations(SCREEN, "tests/test_dashboard_app.py", SCREEN_MUTATIONS)
     sys.exit(code)

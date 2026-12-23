@@ -2,10 +2,10 @@
 Run:  python tools/mutation_check_step13.py        (exit 0 = all killed in all four files)
 
 What Step 13 added, and where it is checked:
-  * pipeline/review_rule.py      the review rule file and the decision      tests/test_review_rule.py
-  * pipeline/classifier.py       limits, timeout, review fields, no re-ask  tests/test_classifier.py
-  * pipeline/step9_classify.py   --num-predict, --timeout, --review-rule    tests/test_step9_classify.py
-  * pipeline/ollama_json.py      the timeout error type                     tests/test_ollama_json.py
+  * src/lisc_classifier/review_rule.py      the review rule file and the decision      tests/test_review_rule.py
+  * src/lisc_classifier/classifier.py       limits, timeout, review fields, no re-ask  tests/test_classifier.py
+  * src/lisc_classifier/classify_run.py   --num-predict, --timeout, --review-rule    tests/test_classify_run.py
+  * src/lisc_classifier/ollama_json.py      the timeout error type                     tests/test_ollama_json.py
 
 Not listed on purpose (no test could ever tell the difference):
   * the `# the None checks only help the type checker` half of the conditions in review_rule.py
@@ -94,10 +94,10 @@ OLLAMA_JSON = [
 ]
 
 GROUPS = [
-    ("pipeline/review_rule.py", "tests/test_review_rule.py", REVIEW_RULE),
-    ("pipeline/classifier.py", "tests/test_classifier.py", CLASSIFIER),
-    ("pipeline/step9_classify.py", "tests/test_step9_classify.py", STEP9),
-    ("pipeline/ollama_json.py", "tests/test_ollama_json.py", OLLAMA_JSON),
+    ("src/lisc_classifier/review_rule.py", "tests/test_review_rule.py", REVIEW_RULE),
+    ("src/lisc_classifier/classifier.py", "tests/test_classifier.py", CLASSIFIER),
+    ("src/lisc_classifier/classify_run.py", "tests/test_classify_run.py", STEP9),
+    ("src/lisc_classifier/ollama_json.py", "tests/test_ollama_json.py", OLLAMA_JSON),
 ]
 
 if __name__ == "__main__":

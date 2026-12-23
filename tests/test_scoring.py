@@ -1,4 +1,4 @@
-"""Tests for pipeline/scoring.py (Step 9, part 1: the arithmetic).
+"""Tests for src/lisc_classifier/scoring.py (Step 9, part 1: the arithmetic).
 
 Expected values were worked out by hand from the rules in rubrics.v1.yaml (see comments),
 not copied from the code's output.
@@ -10,12 +10,11 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "pipeline"))
 
-import rubrics as R  # noqa: E402
-import scoring as S  # noqa: E402
+from lisc_classifier import rubrics as R
+from lisc_classifier import scoring as S
 
-RUB = R.load_rubrics(ROOT / "rubrics" / "rubrics.v1.yaml")
+RUB = R.load_rubrics(ROOT / "src" / "lisc_classifier" / "data" / "rubrics" / "rubrics.v1.yaml")
 
 
 def fin(**kw):

@@ -5,8 +5,7 @@ from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
-import ollama_json as O  # noqa: E402
+from lisc_classifier import ollama_json as O
 
 
 class FakeResponse:
