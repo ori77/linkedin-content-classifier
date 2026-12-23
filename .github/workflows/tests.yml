@@ -19,6 +19,7 @@ jobs:
       - name: Install dependencies
         run: |
           pip install -r requirements.txt
+          pip install -r requirements-ingest.txt
           pip install -e .
       - name: Run tests
         run: python -m pytest -q -W ignore
