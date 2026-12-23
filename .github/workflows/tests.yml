@@ -19,5 +19,4 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
       - name: Run tests
-        working-directory: pipeline
-        run: python -m pytest -q -W ignore ../tests
+        run: python -m pytest -q -W ignore
