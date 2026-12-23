@@ -1,7 +1,7 @@
 """Mutation check for the Step 15 loader. Break one line at a time; the tests must notice.
 Run:  python tools/mutation_check_step15.py        (exit 0 = all killed)
 
-Target: pipeline/step15_load_sqlite.py, tests: tests/test_step15_load_sqlite.py.
+Target: src/lisc_classifier/store.py, tests: tests/test_store.py.
 
 Not listed on purpose (no test could ever tell the difference):
   * `.strip()` on the post link when it is written: the link was already checked and the CSV
@@ -12,8 +12,8 @@ import sys
 
 from mutation_runner import run_mutations
 
-T = "pipeline/step15_load_sqlite.py"
-TESTS = "tests/test_step15_load_sqlite.py"
+T = "src/lisc_classifier/store.py"
+TESTS = "tests/test_store.py"
 
 MUTATIONS = [
     # --- the review rule re-applied

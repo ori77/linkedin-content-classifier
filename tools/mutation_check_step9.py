@@ -1,4 +1,4 @@
-"""Mutation check for pipeline/step9_classify.py (Step 9). Slower (each run starts a fake server).
+"""Mutation check for src/lisc_classifier/classify_run.py (Step 9). Slower (each run starts a fake server).
 Run:  python tools/mutation_check_step9.py        (exit 0 = all killed)
 
 Not listed on purpose: `os.fsync` (a test cannot see whether bytes reached the disk) and the
@@ -31,4 +31,4 @@ MUTATIONS = [
 ]
 
 if __name__ == "__main__":
-    sys.exit(run_mutations("pipeline/step9_classify.py", "tests/test_step9_classify.py", MUTATIONS))
+    sys.exit(run_mutations("src/lisc_classifier/classify_run.py", "tests/test_classify_run.py", MUTATIONS))

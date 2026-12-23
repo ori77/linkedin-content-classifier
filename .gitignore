@@ -56,3 +56,13 @@ env/
 # OS
 .DS_Store
 Thumbs.db
+
+# Guides
+*guide.docx
+
+# Import helper script
+tools/rewrite_imports.py
+
+# Others
+.agents/
+.claude/

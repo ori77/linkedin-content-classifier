@@ -1,4 +1,4 @@
-"""Tests for pipeline/review_rule.py (Step 13): the review rule file and the decision."""
+"""Tests for src/lisc_classifier/review_rule.py (Step 13): the review rule file and the decision."""
 import math
 import sys
 from pathlib import Path
@@ -7,10 +7,9 @@ import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "pipeline"))
 
-import classify_inputs as I  # noqa: E402
-import review_rule as RV  # noqa: E402
+from lisc_classifier import classify_inputs as I
+from lisc_classifier import review_rule as RV
 
 TAXONOMY = {
     "version": "v1",
@@ -56,7 +55,7 @@ def test_the_shipped_file_is_valid_and_has_the_calibrated_values():
 
 
 def test_the_default_path_is_the_rubrics_folder():
-    assert RV.DEFAULT_PATH == ROOT / "rubrics" / "review_rule.v1.yaml" and RV.DEFAULT_PATH.exists()
+    assert RV.DEFAULT_PATH == ROOT / "src" / "lisc_classifier" / "data" / "rubrics" / "review_rule.v1.yaml" and RV.DEFAULT_PATH.exists()
 
 
 def test_reasons_have_fixed_names_in_a_fixed_order():

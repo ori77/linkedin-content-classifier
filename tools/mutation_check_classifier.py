@@ -1,10 +1,10 @@
-"""Mutation check for pipeline/classifier.py (Step 9). Break one line at a time; tests must notice.
+"""Mutation check for src/lisc_classifier/classifier.py (Step 9). Break one line at a time; tests must notice.
 Run:  python tools/mutation_check_classifier.py        (exit 0 = all killed)
 
 Not listed on purpose (no test could ever tell the difference):
   * the upper clamp of the confidence value: the weights add up to exactly 1.
 
-Step 13 moved things: the review rule is now in pipeline/review_rule.py (its mutations are in
+Step 13 moved things: the review rule is now in src/lisc_classifier/review_rule.py (its mutations are in
 tools/mutation_check_step13.py) and check_b no longer asks again for a stated size that does not
 match the basis (repair_b fixes it), so the four mutations for those lines were removed here.
 Since Step 13 a repair can happen on the FIRST try, so `not repairs` inside first_try is now a
@@ -111,4 +111,4 @@ MUTATIONS = [
 ]
 
 if __name__ == "__main__":
-    sys.exit(run_mutations("pipeline/classifier.py", "tests/test_classifier.py", MUTATIONS))
+    sys.exit(run_mutations("src/lisc_classifier/classifier.py", "tests/test_classifier.py", MUTATIONS))

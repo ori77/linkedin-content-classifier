@@ -1,4 +1,4 @@
-"""Tests for pipeline/rubrics.py (Step 8).
+"""Tests for src/lisc_classifier/rubrics.py (Step 8).
 
 Pattern: load the real rubrics file, break exactly one thing, and check the validator
 complains about exactly that thing. If the validator stops noticing a break, a test fails.
@@ -12,13 +12,12 @@ import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "pipeline"))
 
-import rubrics as R  # noqa: E402
+from lisc_classifier import rubrics as R
 
-RUBRICS_FILE = ROOT / "rubrics" / "rubrics.v2.yaml"      # the default since Step 10
-RUBRICS_V1 = ROOT / "rubrics" / "rubrics.v1.yaml"        # kept unchanged: the first gold-set run used it
-SCRIPT = ROOT / "pipeline" / "rubrics.py"
+RUBRICS_FILE = ROOT / "src" / "lisc_classifier" / "data" / "rubrics" / "rubrics.v2.yaml"      # the default since Step 10
+RUBRICS_V1 = ROOT / "src" / "lisc_classifier" / "data" / "rubrics" / "rubrics.v1.yaml"        # kept unchanged: the first gold-set run used it
+SCRIPT = ["-m", "lisc_classifier.rubrics"]
 
 
 @pytest.fixture
@@ -500,7 +499,7 @@ def test_load_invalid_rubrics_lists_problems(tmp_path, good):
 # ------------------------------------------------------------ command line
 
 def run_cli(*args):
-    return subprocess.run([sys.executable, str(SCRIPT), *args], capture_output=True, text=True)
+    return subprocess.run([sys.executable, *SCRIPT, *args], capture_output=True, text=True)
 
 
 def test_cli_ok_on_real_file():

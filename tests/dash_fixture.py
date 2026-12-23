@@ -1,6 +1,6 @@
 """A small made-up database for the dashboard tests (not a test file: pytest does not collect it).
 
-Built with the real loader (step15_load_sqlite.py), so the tables and the library view are the
+Built with the real loader (store.py), so the tables and the library view are the
 real ones. Seven posts in the CSV, six classified:
 
   id  title                  subtopic           difficulty    type                    score  conf  flagged  links
@@ -22,7 +22,7 @@ from pathlib import Path
 
 import yaml
 
-import step15_load_sqlite as L
+from lisc_classifier import store as L
 
 TAXONOMY = {
     "version": "v1",

@@ -1,4 +1,4 @@
-"""Mutation check for pipeline/step10_compare.py (Step 10c). Break one line at a time; tests must notice.
+"""Mutation check for src/lisc_classifier/gold_compare.py (Step 10c). Break one line at a time; tests must notice.
 Run:  python tools/mutation_check_step10_compare.py        (exit 0 = all killed, 1 = some survived)
 
 In simple terms: we deliberately break the comparison script in a throwaway copy of the project, one small
@@ -76,4 +76,4 @@ MUTATIONS = [
 ]
 
 if __name__ == "__main__":
-    sys.exit(run_mutations("pipeline/step10_compare.py", "tests/test_step10_compare.py", MUTATIONS))
+    sys.exit(run_mutations("src/lisc_classifier/gold_compare.py", "tests/test_gold_compare.py", MUTATIONS))

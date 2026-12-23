@@ -1,4 +1,4 @@
-"""Mutation check for pipeline/step10_gold_sample.py (Step 10).
+"""Mutation check for src/lisc_classifier/gold_sample.py (Step 10).
 Run:  python tools/mutation_check_step10.py        (exit 0 = all killed)
 """
 import sys
@@ -61,4 +61,4 @@ MUTATIONS = [
 ]
 
 if __name__ == "__main__":
-    sys.exit(run_mutations("pipeline/step10_gold_sample.py", "tests/test_step10_gold_sample.py", MUTATIONS))
+    sys.exit(run_mutations("src/lisc_classifier/gold_sample.py", "tests/test_gold_sample.py", MUTATIONS))
