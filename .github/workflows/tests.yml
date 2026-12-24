@@ -15,11 +15,35 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-          cache-dependency-path: requirements.txt
-      - name: Install dependencies
+          cache-dependency-path: pyproject.toml
+      - name: Install the package with its extras
         run: |
-          pip install -r requirements.txt
-          pip install -r requirements-ingest.txt
-          pip install -e .
+          pip install -e ".[dev,dashboard,ingest,discover]"
       - name: Run tests
         run: python -m pytest -q -W ignore
+
+  wheel:
+    # Builds the wheel and installs it in a clean environment with no extras. This proves the data files
+    # (rubrics, taxonomy, sample) travel with the package; an editable install would hide a missing one.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build the wheel
+        run: |
+          pip install build
+          python -m build --wheel
+      - name: Install it in a clean environment
+        run: |
+          python -m venv /tmp/clean
+          /tmp/clean/bin/pip install dist/*.whl
+      - name: Use it
+        working-directory: /tmp
+        run: |
+          /tmp/clean/bin/lisc --help
+          /tmp/clean/bin/lisc sample --out-dir /tmp/s
+          /tmp/clean/bin/lisc load --jsonl /tmp/s/sample_results.jsonl --csv /tmp/s/sample_posts.csv --taxonomy /tmp/s/sample_taxonomy.yaml --db /tmp/s/lib.sqlite
+          /tmp/clean/bin/lisc export --db /tmp/s/lib.sqlite --out-dir /tmp/s/exports
+          /tmp/clean/bin/python -c "import lisc_classifier.rubrics as r, lisc_classifier.review_rule as v; assert r.DEFAULT_PATH.is_file() and v.DEFAULT_PATH.is_file()"
