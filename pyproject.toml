@@ -26,7 +26,7 @@ lisc = "lisc_classifier.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-lisc_classifier = ["data/**/*.yaml"]
+lisc_classifier = ["data/**/*.yaml", "data/**/*.csv", "data/**/*.jsonl"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

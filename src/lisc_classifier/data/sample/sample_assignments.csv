@@ -1,0 +1,10 @@
+activity_id,cluster,topic_id,subtopic_id
+1001,0,rag,rag.chunking
+1002,0,rag,rag.evaluation
+1003,0,agents,agents.tool-use
+1004,0,agents,agents.multi-agent
+1005,0,careers,careers.interviews
+1006,0,rag,rag.evaluation
+1007,0,agents,agents.tool-use
+1008,0,other,other.general
+1009,0,agents,agents.multi-agent

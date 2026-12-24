@@ -1,0 +1,29 @@
+﻿activity_id,saved_at,post_url,post_date_utc,author,text,text_clean,urls,attachment_title,attachment_site,has_image,source_file,status
+1001,2026-10-02 09:00:00,https://www.linkedin.com/feed/update/urn:li:activity:1001,2026-10-02,Sample Author A,"A practical guide to chunking documents for RAG.
+Step by step: split by headings, keep 300 token chunks with a small overlap, then embed and index them. Code included.","A practical guide to chunking documents for RAG.
+Step by step: split by headings, keep 300 token chunks with a small overlap, then embed and index them. Code included.",https://example.com/chunking-guide,,,False,sample,captured
+1002,2026-10-03 09:00:00,https://www.linkedin.com/feed/update/urn:li:activity:1002,2026-10-03,Sample Author B,"How we measure RAG quality in production.
+We track retrieval hit rate, answer faithfulness and latency, and run a weekly evaluation set of 200 questions.","How we measure RAG quality in production.
+We track retrieval hit rate, answer faithfulness and latency, and run a weekly evaluation set of 200 questions.",https://example.com/rag-eval,,,False,sample,captured
+1003,2026-10-05 09:00:00,https://www.linkedin.com/feed/update/urn:li:activity:1003,2026-10-05,Sample Author C,"Mini project: a function calling assistant.
+Build a small assistant that calls a weather tool and a calculator. Two hours, Python only.","Mini project: a function calling assistant.
+Build a small assistant that calls a weather tool and a calculator. Two hours, Python only.",https://example.com/tool-assistant,,,False,sample,captured
+1004,2026-10-07 09:00:00,https://www.linkedin.com/feed/update/urn:li:activity:1004,2026-10-07,Sample Author D,"Five multi-agent patterns that actually work.
+Planner and worker, critic loop, router, debate and swarm. When to use each and what breaks.","Five multi-agent patterns that actually work.
+Planner and worker, critic loop, router, debate and swarm. When to use each and what breaks.",https://example.com/patterns | https://example.com/patterns-repo,,,False,sample,captured
+1005,2026-10-09 09:00:00,https://www.linkedin.com/feed/update/urn:li:activity:1005,2026-10-09,Sample Author E,"30 interview questions for AI engineer roles.
+Covers embeddings, RAG, evaluation, prompt design and system design with short model answers.","30 interview questions for AI engineer roles.
+Covers embeddings, RAG, evaluation, prompt design and system design with short model answers.",,,,False,sample,captured
+1006,2026-10-11 09:00:00,https://www.linkedin.com/feed/update/urn:li:activity:1006,2026-10-11,Sample Author F,"Our vector index grew to 50 million chunks.
+What we learned about index sharding, re-embedding costs and why chunk size mattered more than the model.","Our vector index grew to 50 million chunks.
+What we learned about index sharding, re-embedding costs and why chunk size mattered more than the model.",https://example.com/scale,,,False,sample,captured
+1007,2026-10-12 09:00:00,https://www.linkedin.com/feed/update/urn:li:activity:1007,2026-10-12,Sample Author G,"Big announcement: a new open model release this week.
+Benchmarks look strong and the license is permissive. Weights are on the hub.","Big announcement: a new open model release this week.
+Benchmarks look strong and the license is permissive. Weights are on the hub.",https://example.com/news,,,False,sample,captured
+1008,2026-10-14 09:00:00,https://www.linkedin.com/feed/update/urn:li:activity:1008,2026-10-14,Sample Author H,"Why I changed careers into AI.
+A short story about learning in public, small projects and the first interview.","Why I changed careers into AI.
+A short story about learning in public, small projects and the first interview.",,,,False,sample,captured
+1009,2026-10-16 09:00:00,https://www.linkedin.com/feed/update/urn:li:activity:1009,2026-10-16,Sample Author I,"Full project: an agentic research assistant.
+A 4 week build with planner, search tool, memory and an evaluation harness. Repo and design notes included.","Full project: an agentic research assistant.
+A 4 week build with planner, search tool, memory and an evaluation harness. Repo and design notes included.",https://example.com/research-assistant,,,False,sample,captured
+1010,2026-10-18 09:00:00,https://www.linkedin.com/feed/update/urn:li:activity:1010,2026-10-18,Sample Author J,,,,,,False,sample,captured
