@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "linkedin-saved-classifier"
-version = "1.0.0.dev0"
+version = "1.0.0"
 description = "Classify your saved LinkedIn posts with local LLMs (Ollama): topic, subtopic, difficulty, time, type, AI-engineer alignment, summary."
 readme = "README.md"
 requires-python = ">=3.11"
