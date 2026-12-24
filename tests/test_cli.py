@@ -7,7 +7,7 @@ import pytest
 from lisc_classifier import cli, dashboard_launch
 
 NAMES = ["ingest-parse", "ingest-merge", "keyphrases", "embeddings", "cluster", "taxonomy-draft",
-         "taxonomy-freeze", "classify", "load", "dashboard", "export", "check-ollama"]
+         "taxonomy-freeze", "classify", "load", "dashboard", "export", "sample", "check-ollama"]
 
 
 def test_the_command_list_is_complete():

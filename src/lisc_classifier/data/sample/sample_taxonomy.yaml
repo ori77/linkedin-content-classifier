@@ -1,0 +1,51 @@
+version: v1
+topics:
+- id: rag
+  name: Retrieval-Augmented Generation
+  description: Search plus LLM answers.
+  subtopics:
+  - id: rag.chunking
+    name: Chunking and indexing
+    description: Splitting documents and building the index.
+    keywords:
+    - chunk
+    - index
+    - embedding
+  - id: rag.evaluation
+    name: RAG evaluation
+    description: Measuring retrieval and answer quality.
+    keywords:
+    - evaluation
+    - metrics
+    - ragas
+- id: agents
+  name: AI Agents
+  description: LLMs that call tools and plan.
+  subtopics:
+  - id: agents.tool-use
+    name: Tool use
+    description: Function calling and tool design.
+    keywords:
+    - tools
+    - function
+    - calling
+  - id: agents.multi-agent
+    name: Multi-agent systems
+    description: Several agents cooperating.
+    keywords:
+    - multi-agent
+    - orchestration
+- id: careers
+  name: Career Development
+  description: Jobs, interviews and growth.
+  subtopics:
+  - id: careers.interviews
+    name: Interview preparation
+    description: Questions and preparation tips.
+    keywords:
+    - interview
+    - questions
+other:
+  id: other.general
+  name: Other / General
+  description: Fits none of the topics.

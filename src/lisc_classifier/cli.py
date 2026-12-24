@@ -15,6 +15,7 @@ COMMANDS = {
     "load": ("lisc_classifier.store", "main", "load results into the SQLite library"),
     "dashboard": ("lisc_classifier.dashboard_launch", "main", "open the dashboard in your browser"),
     "export": ("lisc_classifier.export", "main", "write CSV / JSON files"),
+    "sample": ("lisc_classifier.sample", "main", "copy the invented sample files to try the tool"),
     "check-ollama": ("lisc_classifier.check_ollama", "main", "test that Ollama answers"),
 }
 

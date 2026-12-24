@@ -66,3 +66,5 @@ tools/rewrite_imports.py
 # Others
 .agents/
 .claude/
+
+!src/lisc_classifier/data/sample/*.jsonl
